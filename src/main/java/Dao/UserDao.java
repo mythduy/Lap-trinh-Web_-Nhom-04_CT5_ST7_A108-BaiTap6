@@ -27,6 +27,7 @@ public class UserDao {
                 user.setFullname(rs.getString("fullname"));
                 user.setPhone(rs.getString("phone"));
                 user.setImage(rs.getString("image"));
+                user.setRoleid(rs.getInt("roleid")); // Lấy roleid
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -63,6 +64,7 @@ public class UserDao {
                 user.setFullname(rs.getString("fullname"));
                 user.setPhone(rs.getString("phone"));
                 user.setImage(rs.getString("image"));
+                user.setRoleid(rs.getInt("roleid")); // Lấy roleid
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -196,6 +198,7 @@ public class UserDao {
                 user.setUsername(rs.getString("username"));
                 user.setEmail(rs.getString("email"));
                 user.setPassword(rs.getString("password"));
+                user.setRoleid(rs.getInt("roleid")); // Lấy roleid
             }
         } catch (SQLException e) {
             e.printStackTrace();

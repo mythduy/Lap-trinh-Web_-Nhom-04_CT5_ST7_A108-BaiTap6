@@ -49,11 +49,19 @@ public class LoginServlet extends HttpServlet {
         System.out.println("Authenticated: " + authenticated);
 
         if (authenticated) {
-            // Lấy user mới nhất từ DB (bao gồm fullname, phone, image)
             User user = userService.getUserByUsername(username);
             HttpSession session = request.getSession();
             session.setAttribute("user", user);
-            response.sendRedirect("home.jsp");
+            // Chuyển hướng theo roleid
+            if (user.getRoleid() == 1) {
+                response.sendRedirect(request.getContextPath() + "/user/home");
+            } else if (user.getRoleid() == 2) {
+                response.sendRedirect(request.getContextPath() + "/manager/home");
+            } else if (user.getRoleid() == 3) {
+                response.sendRedirect(request.getContextPath() + "/admin/home");
+            } else {
+                response.sendRedirect("login.jsp");
+            }
         } else {
             // Đảm bảo luôn báo lỗi nếu sai tài khoản hoặc mật khẩu
             request.setAttribute("error", "Invalid username or password");

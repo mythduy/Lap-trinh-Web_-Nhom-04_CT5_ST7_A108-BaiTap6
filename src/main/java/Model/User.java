@@ -1,13 +1,24 @@
 package Model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "users")
 public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @Column(nullable = false, unique = true)
     private String username;
+    @Column(nullable = false, unique = true)
     private String email;
+    @Column(nullable = false)
     private String password;
     private String fullname;
     private String phone;
     private String image;
+    @Column(nullable = false)
+    private int roleid; // 1-user, 2-manager, 3-admin
     
     // Default constructor
     public User() {
@@ -83,6 +94,13 @@ public class User {
     
     public void setImage(String image) {
         this.image = image;
+    }
+    
+    public int getRoleid() {
+        return roleid;
+    }
+    public void setRoleid(int roleid) {
+        this.roleid = roleid;
     }
     
     @Override
